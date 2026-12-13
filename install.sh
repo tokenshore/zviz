@@ -5,9 +5,9 @@
 # Downloads and installs ZViz from GitHub Releases.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/Skelf-Research/zviz/main/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/Skelf-Research/zviz/main/install.sh | sh -s -- --version 0.1.0
-#   curl -fsSL https://raw.githubusercontent.com/Skelf-Research/zviz/main/install.sh | sh -s -- --help
+#   curl -fsSL https://raw.githubusercontent.com/tokenshore/zviz/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/tokenshore/zviz/main/install.sh | sh -s -- --version 0.1.0
+#   curl -fsSL https://raw.githubusercontent.com/tokenshore/zviz/main/install.sh | sh -s -- --help
 #
 # Options:
 #   --version VERSION    Install specific version (default: latest)
@@ -25,7 +25,7 @@
 set -euo pipefail
 
 # Configuration
-GITHUB_REPO="Skelf-Research/zviz"
+GITHUB_REPO="tokenshore/zviz"
 INSTALL_PREFIX="${INSTALL_PREFIX:-/usr/local}"
 ZVIZ_VERSION=""
 VERIFY_CHECKSUM=true
@@ -347,7 +347,7 @@ ZViz Installer
 Downloads and installs ZViz from GitHub Releases.
 
 Usage:
-  curl -fsSL https://raw.githubusercontent.com/Skelf-Research/zviz/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/tokenshore/zviz/main/install.sh | sh
   curl -fsSL ... | sh -s -- [OPTIONS]
 
 Options:
@@ -360,7 +360,7 @@ Options:
 
 Examples:
   # Install latest version
-  curl -fsSL https://raw.githubusercontent.com/Skelf-Research/zviz/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/tokenshore/zviz/main/install.sh | sh
 
   # Install specific version
   curl -fsSL ... | sh -s -- --version 0.1.0
@@ -374,7 +374,7 @@ Examples:
 Environment Variables:
   INSTALL_PREFIX       Installation prefix (default: /usr/local)
 
-For more information, visit: https://github.com/Skelf-Research/zviz
+For more information, visit: https://github.com/tokenshore/zviz
 EOF
 }
 
@@ -427,7 +427,7 @@ print_success() {
     echo "For Kubernetes integration:"
     echo "  curl -fsSL ... | sudo sh -s -- --configure"
     echo ""
-    echo "Documentation: https://github.com/Skelf-Research/zviz"
+    echo "Documentation: https://github.com/tokenshore/zviz"
     echo ""
 }
 

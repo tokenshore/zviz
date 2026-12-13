@@ -1,7 +1,7 @@
 # ZViz
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Platform](https://img.shields.io/badge/platform-Linux-green.svg)](https://github.com/Skelf-Research/zviz)
+[![Platform](https://img.shields.io/badge/platform-Linux-green.svg)](https://github.com/tokenshore/zviz)
 
 **Container isolation for code you can't trust but have to run.**
 
@@ -51,7 +51,7 @@ Allowed syscalls execute at native kernel speed. Dangerous syscalls get blocked 
 
 ```bash
 # 1. Build (requires Zig 0.15.0+, Linux 5.13+)
-git clone https://github.com/Skelf-Research/zviz.git
+git clone https://github.com/tokenshore/zviz.git
 cd zviz && zig build -Doptimize=ReleaseSafe
 
 # 2. (Ubuntu 24.04+) install the AppArmor profile that grants the userns
@@ -197,6 +197,11 @@ The ordering matters: capabilities drop before seccomp loads, Landlock applies b
 ## Contributing
 
 Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Part of the tokenshore software factory
+
+zviz contains the code the factory cannot trust: dependency installs, customer CI, previews. See [tokenshore/factory](https://github.com/tokenshore/factory) for how
+the parts fit together.
 
 ## License
 

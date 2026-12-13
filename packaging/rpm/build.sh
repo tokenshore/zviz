@@ -58,7 +58,7 @@ elif [[ -f "$PROJECT_ROOT/zig-out/bin/zviz" ]] && [[ "$ARCH" == "$(uname -m)" ]]
     cp "$PROJECT_ROOT/zig-out/bin/zviz" "$RPMBUILD_DIR/SOURCES/zviz"
 else
     log_info "Downloading binary from GitHub Releases..."
-    DOWNLOAD_URL="https://github.com/Skelf-Research/zviz/releases/download/v${VERSION}/${BINARY_NAME}"
+    DOWNLOAD_URL="https://github.com/tokenshore/zviz/releases/download/v${VERSION}/${BINARY_NAME}"
 
     if ! curl -fSL -o "$RPMBUILD_DIR/SOURCES/zviz" "$DOWNLOAD_URL"; then
         log_error "Failed to download binary from $DOWNLOAD_URL"

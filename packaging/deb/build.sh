@@ -62,7 +62,7 @@ elif [[ -f "$PROJECT_ROOT/zig-out/bin/zviz" ]] && [[ "$ARCH" == "$(dpkg --print-
     cp "$PROJECT_ROOT/zig-out/bin/zviz" "$BUILD_DIR/zviz"
 else
     log_info "Downloading binary from GitHub Releases..."
-    DOWNLOAD_URL="https://github.com/Skelf-Research/zviz/releases/download/v${VERSION}/${BINARY_NAME}"
+    DOWNLOAD_URL="https://github.com/tokenshore/zviz/releases/download/v${VERSION}/${BINARY_NAME}"
 
     if ! curl -fSL -o "$BUILD_DIR/zviz" "$DOWNLOAD_URL"; then
         log_error "Failed to download binary from $DOWNLOAD_URL"
@@ -106,7 +106,7 @@ Maintainer: Skelf Research <team@skelf.io>
 Description: High-performance container isolation runtime
  ZViz is a Zig-based container runtime that delivers gVisor-grade
  security with near-native performance.
-Homepage: https://github.com/Skelf-Research/zviz
+Homepage: https://github.com/tokenshore/zviz
 Section: admin
 Priority: optional
 EOF
