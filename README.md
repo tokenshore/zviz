@@ -198,10 +198,9 @@ The ordering matters: capabilities drop before seccomp loads, Landlock applies b
 
 Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Part of the tokenshore software factory
+## Related projects
 
-zviz contains the code the factory cannot trust: dependency installs, customer CI, previews. See [tokenshore/factory](https://github.com/tokenshore/factory) for how
-the parts fit together.
+zviz stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
 
 ## License
 
