@@ -4,9 +4,9 @@ Priority: optional
 Maintainer: Skelf Research <team@skelf.io>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.6.0
-Homepage: https://github.com/Skelf-Research/zviz
-Vcs-Browser: https://github.com/Skelf-Research/zviz
-Vcs-Git: https://github.com/Skelf-Research/zviz.git
+Homepage: https://github.com/tokenshore/zviz
+Vcs-Browser: https://github.com/tokenshore/zviz
+Vcs-Git: https://github.com/tokenshore/zviz.git
 Rules-Requires-Root: no
 
 Package: zviz

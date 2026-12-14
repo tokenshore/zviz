@@ -19,7 +19,7 @@ case "$1" in
         echo "For Kubernetes integration:"
         echo "  kubectl apply -f /usr/share/zviz/runtime-class.yaml"
         echo ""
-        echo "Documentation: https://github.com/Skelf-Research/zviz"
+        echo "Documentation: https://github.com/tokenshore/zviz"
         echo ""
         ;;
 esac

@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        High-performance container isolation runtime
 
 License:        Apache-2.0
-URL:            https://github.com/Skelf-Research/zviz
+URL:            https://github.com/tokenshore/zviz
 Source0:        zviz
 
 BuildArch:      x86_64 aarch64
@@ -63,7 +63,7 @@ echo "    name: zviz"
 echo "  handler: zviz"
 echo "  EOF"
 echo ""
-echo "Documentation: https://github.com/Skelf-Research/zviz"
+echo "Documentation: https://github.com/tokenshore/zviz"
 echo ""
 
 %postun

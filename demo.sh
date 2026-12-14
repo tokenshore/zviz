@@ -112,7 +112,7 @@ show_zviz_install_instructions() {
     echo -e "${YELLOW}  ZViz not found. Install with:${NC}"
     echo -e "${YELLOW}=============================================${NC}"
     echo ""
-    echo "  curl -fsSL https://raw.githubusercontent.com/Skelf-Research/zviz/main/install.sh | sh"
+    echo "  curl -fsSL https://raw.githubusercontent.com/tokenshore/zviz/main/install.sh | sh"
     echo ""
     echo "  Or build from source:"
     echo "    cd $SCRIPT_DIR && zig build -Doptimize=ReleaseSafe"
@@ -1384,7 +1384,7 @@ Examples:
   # Security comparison
   ./demo.sh --security
 
-For more information: https://github.com/Skelf-Research/zviz
+For more information: https://github.com/tokenshore/zviz
 EOF
 }
 

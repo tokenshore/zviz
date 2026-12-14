@@ -3,8 +3,8 @@ site_description: High-performance container isolation runtime with gVisor-grade
 site_author: ZViz Contributors
 site_url: https://docs.skelfresearch.com/zviz/
 
-repo_name: Skelf-Research/zviz
-repo_url: https://github.com/Skelf-Research/zviz
+repo_name: tokenshore/zviz
+repo_url: https://github.com/tokenshore/zviz
 edit_uri: edit/main/documentation/docs/
 
 theme:

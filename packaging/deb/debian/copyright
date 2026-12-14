@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: zviz
 Upstream-Contact: Skelf Research <team@skelf.io>
-Source: https://github.com/Skelf-Research/zviz
+Source: https://github.com/tokenshore/zviz
 
 Files: *
 Copyright: 2024-2026 Skelf Research
