@@ -43,7 +43,7 @@ zviz is Linux-only. Most runtime commands and the security tests (`zviz escape-t
 ## What not to touch
 
 - Seccomp filters, broker decisions, namespace and capability setup, and built-in profiles (`src/seccomp/`, `src/broker/`, `src/containment/`, `src/schema/`): changes here alter the security boundary and need maintainer review. Open an issue before starting.
-- Security problems: do not open a public issue or PR. Report them privately through GitHub's private vulnerability reporting (Security tab, "Report a vulnerability").
+- Security problems: never open a public issue or PR. Report them privately from the repository's **Security** tab, then **Report a vulnerability**.
 - `.github/workflows/ci.yml` release and publish jobs, `install.sh`, `packaging/`: release plumbing (#4).
 - README security and benchmark claims: open an issue instead of editing them (#5).
 - `build.zig.zon` fingerprint and package name.
