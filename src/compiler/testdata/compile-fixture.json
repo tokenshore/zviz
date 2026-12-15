@@ -1,0 +1,18 @@
+{
+  "name": "compile-fixture",
+  "version": "1.0",
+  "mode": "high_density",
+  "description": "Small profile used by the compiler tests",
+  "syscalls": {
+    "allow": [0, 1, 3, 60, 231],
+    "deny": [101, 165],
+    "broker": [257]
+  },
+  "filesystem": {
+    "writable": ["/work"]
+  },
+  "network": {
+    "mode": "allow_cidr",
+    "allow_cidrs": ["10.0.0.0/8"]
+  }
+}

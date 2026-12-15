@@ -370,7 +370,7 @@ fn printUsage() !void {
         \\  spec [-o config.json]            Generate OCI spec
         \\
         \\Policy Commands:
-        \\  compile <profile.yaml>           Compile a policy profile
+        \\  compile <profile> [-o <dir>]     Compile a JSON policy profile
         \\
         \\Validation Commands:
         \\  audit                            Run security audit
