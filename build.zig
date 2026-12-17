@@ -20,7 +20,10 @@ pub fn build(b: *std.Build) void {
     const exe = b.addExecutable(.{
         .name = "zviz",
         .root_module = root_module,
-        .linkage = if (is_release) .static else null,
+        // Zig cannot link glibc statically for a cross target, so a release
+        // build for an explicit *-gnu target links dynamically. Native and
+        // musl release builds stay static.
+        .linkage = if (is_release and (target.query.isNative() or !target.result.isGnuLibC())) .static else null,
     });
 
     b.installArtifact(exe);
@@ -56,6 +59,14 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
         .link_libc = true,
     });
+    // Integration tests import zviz as a module; a relative import of
+    // ../../src/main.zig is outside the test's module path.
+    integration_module.addImport("zviz", b.createModule(.{
+        .root_source_file = b.path("src/main.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+    }));
     const integration_tests = b.addTest(.{
         .root_module = integration_module,
     });
@@ -96,7 +107,8 @@ pub fn build(b: *std.Build) void {
         const cross_exe = b.addExecutable(.{
             .name = b.fmt("zviz-{s}-{s}", .{ @tagName(ct.arch), @tagName(ct.abi) }),
             .root_module = cross_module,
-            .linkage = .static,
+            // glibc cannot be linked statically when cross-compiling
+            .linkage = if (ct.abi == .musl) .static else null,
         });
 
         const install_cross = b.addInstallArtifact(cross_exe, .{});

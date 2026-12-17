@@ -4,7 +4,6 @@ const metrics = @import("metrics.zig");
 
 /// Simple HTTP server for Prometheus metrics endpoint
 /// Exposes metrics at /metrics in Prometheus text format
-
 pub const MetricsServer = struct {
     allocator: std.mem.Allocator,
     address: std.net.Address,
@@ -104,8 +103,7 @@ pub const MetricsServer = struct {
         defer self.allocator.free(body);
 
         var header_buf: [256]u8 = undefined;
-        const header = std.fmt.bufPrint(&header_buf,
-            "HTTP/1.1 200 OK\r\n" ++
+        const header = std.fmt.bufPrint(&header_buf, "HTTP/1.1 200 OK\r\n" ++
             "Content-Type: text/plain; version=0.0.4; charset=utf-8\r\n" ++
             "Content-Length: {d}\r\n" ++
             "\r\n", .{body.len}) catch return;
@@ -140,8 +138,7 @@ pub const MetricsServer = struct {
         ;
 
         var header_buf: [256]u8 = undefined;
-        const header = std.fmt.bufPrint(&header_buf,
-            "HTTP/1.1 200 OK\r\n" ++
+        const header = std.fmt.bufPrint(&header_buf, "HTTP/1.1 200 OK\r\n" ++
             "Content-Type: text/html\r\n" ++
             "Content-Length: {d}\r\n" ++
             "\r\n", .{body.len}) catch return;

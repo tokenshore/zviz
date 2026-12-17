@@ -55,7 +55,7 @@ zig version 0.15.2
 
 ### Prerequisites
 
-- [Zig](https://ziglang.org/download/) 0.15.0 or later
+- [Zig](https://ziglang.org/download/) 0.15.2 (0.16 is not supported yet)
 - Git
 
 ### Build Steps

@@ -6,7 +6,6 @@ const log = @import("../log.zig");
 /// - Reaping zombie processes
 /// - Forwarding signals to the main process
 /// - Clean shutdown
-
 pub const Init = struct {
     /// PID of the main container process
     main_pid: i32,

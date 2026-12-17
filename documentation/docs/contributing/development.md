@@ -4,7 +4,7 @@ Set up your development environment.
 
 ## Prerequisites
 
-- Zig 0.15.0+
+- Zig 0.15.2 (the version CI uses)
 - Git
 - Linux (for testing)
 

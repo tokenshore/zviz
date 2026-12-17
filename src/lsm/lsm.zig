@@ -171,7 +171,7 @@ pub fn applyLandlockRulesWithPaths(rules: []const LandlockPathRule) !void {
         );
         const fd_signed: isize = @bitCast(fd_raw);
         if (fd_signed < 0) {
-            log.debug("Landlock: cannot open {s}: {d}", .{rule.path, fd_signed});
+            log.debug("Landlock: cannot open {s}: {d}", .{ rule.path, fd_signed });
             continue;
         }
         const path_fd: i32 = @intCast(fd_signed);
@@ -195,7 +195,7 @@ pub fn applyLandlockRulesWithPaths(rules: []const LandlockPathRule) !void {
         );
         const add_signed: isize = @bitCast(add_result);
         if (add_signed < 0) {
-            log.debug("Landlock: add_rule failed for {s}: {d}", .{rule.path, add_signed});
+            log.debug("Landlock: add_rule failed for {s}: {d}", .{ rule.path, add_signed });
         }
     }
 

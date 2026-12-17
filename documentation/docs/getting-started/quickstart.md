@@ -9,7 +9,7 @@ Get ZViz running in under 5 minutes.
 git clone https://github.com/AIntheSky/zviz.git
 cd zviz
 
-# Build (requires Zig 0.15.0+)
+# Build (requires Zig 0.15.2)
 zig build -Doptimize=ReleaseSafe
 
 # Verify installation
