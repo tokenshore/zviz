@@ -915,15 +915,13 @@ pub const Executor = struct {
             var make_private: bool = false;
             if (m.options) |opts| {
                 for (opts) |opt| {
-                    if (std.mem.eql(u8, opt, "ro")) flags |= MS_RDONLY
-                    else if (std.mem.eql(u8, opt, "rw")) flags &= ~MS_RDONLY
-                    else if (std.mem.eql(u8, opt, "nosuid")) flags |= MS_NOSUID
-                    else if (std.mem.eql(u8, opt, "nodev")) flags |= MS_NODEV
-                    else if (std.mem.eql(u8, opt, "noexec")) flags |= MS_NOEXEC
-                    else if (std.mem.eql(u8, opt, "bind")) is_bind = true
-                    else if (std.mem.eql(u8, opt, "rbind")) { is_bind = true; is_rec = true; }
-                    else if (std.mem.eql(u8, opt, "private")) make_private = true
-                    else if (std.mem.eql(u8, opt, "rprivate")) { make_private = true; is_rec = true; }
+                    if (std.mem.eql(u8, opt, "ro")) flags |= MS_RDONLY else if (std.mem.eql(u8, opt, "rw")) flags &= ~MS_RDONLY else if (std.mem.eql(u8, opt, "nosuid")) flags |= MS_NOSUID else if (std.mem.eql(u8, opt, "nodev")) flags |= MS_NODEV else if (std.mem.eql(u8, opt, "noexec")) flags |= MS_NOEXEC else if (std.mem.eql(u8, opt, "bind")) is_bind = true else if (std.mem.eql(u8, opt, "rbind")) {
+                        is_bind = true;
+                        is_rec = true;
+                    } else if (std.mem.eql(u8, opt, "private")) make_private = true else if (std.mem.eql(u8, opt, "rprivate")) {
+                        make_private = true;
+                        is_rec = true;
+                    }
                     // Unknown options (mode=, uid=, gid=, size=, …) are passed
                     // as data when the fs type accepts them; we forward the
                     // first such option below. Most workloads only need flag
@@ -939,10 +937,12 @@ pub const Executor = struct {
 
             const fstype_z: ?[*:0]const u8 = if (t.len > 0)
                 @ptrCast((std.fmt.bufPrintZ(&fstype_z_buf, "{s}", .{t}) catch break).ptr)
-            else null;
+            else
+                null;
             const src_z: ?[*:0]const u8 = if (src.len > 0)
                 @ptrCast((std.fmt.bufPrintZ(&src_z_buf, "{s}", .{src}) catch break).ptr)
-            else null;
+            else
+                null;
 
             if (is_bind or std.mem.eql(u8, t, "bind") or std.mem.eql(u8, t, "rbind")) {
                 // Linux kernel quirk: the initial bind-mount syscall ignores

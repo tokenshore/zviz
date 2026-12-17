@@ -50,7 +50,7 @@ Allowed syscalls execute at native kernel speed. Dangerous syscalls get blocked 
 ## Quick Start
 
 ```bash
-# 1. Build (requires Zig 0.15.0+, Linux 5.13+)
+# 1. Build (requires Zig 0.15.2, Linux 5.13+)
 git clone https://github.com/tokenshore/zviz.git
 cd zviz && zig build -Doptimize=ReleaseSafe
 
@@ -192,7 +192,7 @@ The ordering matters: capabilities drop before seccomp loads, Landlock applies b
 
 - Linux kernel >= 5.13 (Landlock LSM)
 - cgroups v2 enabled
-- Zig 0.15.0+ (build from source)
+- Zig 0.15.2 (build from source; 0.16 is not supported yet)
 
 ## Contributing
 

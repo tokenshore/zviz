@@ -9,11 +9,11 @@ These match `.github/workflows/ci.yml` and `build.zig`:
 - Format check: `zig fmt --check src/ tests/ build.zig` (format with `zig build fmt`)
 - Build: `zig build` and `zig build -Doptimize=ReleaseSafe`
 - Unit tests: `zig build test`
-- Integration tests: `zig build test-integration` (some need root; CI allows this step to fail)
+- Integration tests: `zig build test-integration`
 - Cross-compile: `zig build -Dtarget=x86_64-linux-musl -Doptimize=ReleaseSafe` (also `x86_64-linux-gnu`, `aarch64-linux-gnu`, `aarch64-linux-musl`)
 - Fast compile check: `zig build check`
 
-Known CI breakage: the workflow pins Zig 0.15.0, which was never released, so Build, Test and Cross Compile fail at setup (#2). Until that is fixed, run the commands locally with a released Zig 0.15.x and state the version in your PR. The README and `build.zig.zon` also disagree on the minimum Zig version (#2).
+Use Zig 0.15.2, the version CI pins in `.github/workflows/ci.yml` and `build.zig.zon` requires. The code does not build with Zig 0.16 yet.
 
 zviz is Linux-only. Most runtime commands and the security tests (`zviz escape-test`, `zviz audit`) need root and a recent kernel.
 

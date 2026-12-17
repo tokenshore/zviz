@@ -1,7 +1,7 @@
 const std = @import("std");
 
 // Import the main library for testing
-const zviz = @import("../../src/main.zig");
+const zviz = @import("zviz");
 
 pub fn main() !void {
     std.debug.print("ZViz Integration Test Suite\n", .{});

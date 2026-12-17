@@ -4,7 +4,6 @@ const errors = @import("errors.zig");
 
 /// ZViz runtime configuration
 /// Can be loaded from a config file or environment variables
-
 pub const Config = struct {
     /// Runtime settings
     runtime: RuntimeConfig = .{},
@@ -298,39 +297,39 @@ fn mergeConfig(base: Config, overlay: Config) Config {
 
 /// Generate a default config file
 pub fn generateDefault() []const u8 {
-    return
-        \\{
-        \\  "runtime": {
-        \\    "state_dir": "/run/zviz",
-        \\    "root_dir": "/var/lib/zviz",
-        \\    "default_profile": "ci-runner",
-        \\    "rootless": false,
-        \\    "operation_timeout_ms": 30000
-        \\  },
-        \\  "logging": {
-        \\    "level": "info",
-        \\    "format": "text",
-        \\    "timestamps": true
-        \\  },
-        \\  "broker": {
-        \\    "max_inflight": 256,
-        \\    "timeout_ms": 200,
-        \\    "metrics_enabled": true
-        \\  },
-        \\  "resources": {
-        \\    "memory_max": "512M",
-        \\    "pids_max": 100
-        \\  },
-        \\  "security": {
-        \\    "require_seccomp": true,
-        \\    "require_userns": true,
-        \\    "enable_lsm": true,
-        \\    "no_new_privs": true,
-        \\    "readonly_rootfs": true,
-        \\    "drop_all_caps": true
-        \\  }
-        \\}
-        \\
+    return 
+    \\{
+    \\  "runtime": {
+    \\    "state_dir": "/run/zviz",
+    \\    "root_dir": "/var/lib/zviz",
+    \\    "default_profile": "ci-runner",
+    \\    "rootless": false,
+    \\    "operation_timeout_ms": 30000
+    \\  },
+    \\  "logging": {
+    \\    "level": "info",
+    \\    "format": "text",
+    \\    "timestamps": true
+    \\  },
+    \\  "broker": {
+    \\    "max_inflight": 256,
+    \\    "timeout_ms": 200,
+    \\    "metrics_enabled": true
+    \\  },
+    \\  "resources": {
+    \\    "memory_max": "512M",
+    \\    "pids_max": 100
+    \\  },
+    \\  "security": {
+    \\    "require_seccomp": true,
+    \\    "require_userns": true,
+    \\    "enable_lsm": true,
+    \\    "no_new_privs": true,
+    \\    "readonly_rootfs": true,
+    \\    "drop_all_caps": true
+    \\  }
+    \\}
+    \\
     ;
 }
 

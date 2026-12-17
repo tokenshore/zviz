@@ -14,7 +14,7 @@ Thank you for your interest in contributing to ZViz! This guide will help you ge
 
 ### Prerequisites
 
-- [Zig](https://ziglang.org/download/) 0.15.0+
+- [Zig](https://ziglang.org/download/) 0.15.2 (the version CI uses)
 - Git
 - Linux kernel 5.15+ (for testing)
 

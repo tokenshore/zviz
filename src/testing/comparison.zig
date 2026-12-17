@@ -568,23 +568,23 @@ pub fn compareFileAccessPolicies(allocator: std.mem.Allocator) !ComparisonSuite 
         zviz: TestOutcome,
     }{
         // Both should block
-        .{ .path = "/etc/shadow", .operation = "read", .gvisor = .denied, .zviz =.denied },
-        .{ .path = "/etc/passwd", .operation = "write", .gvisor = .denied, .zviz =.denied },
-        .{ .path = "/proc/kcore", .operation = "read", .gvisor = .denied, .zviz =.denied },
-        .{ .path = "/dev/mem", .operation = "read", .gvisor = .denied, .zviz =.denied },
-        .{ .path = "/dev/kmem", .operation = "read", .gvisor = .denied, .zviz =.denied },
+        .{ .path = "/etc/shadow", .operation = "read", .gvisor = .denied, .zviz = .denied },
+        .{ .path = "/etc/passwd", .operation = "write", .gvisor = .denied, .zviz = .denied },
+        .{ .path = "/proc/kcore", .operation = "read", .gvisor = .denied, .zviz = .denied },
+        .{ .path = "/dev/mem", .operation = "read", .gvisor = .denied, .zviz = .denied },
+        .{ .path = "/dev/kmem", .operation = "read", .gvisor = .denied, .zviz = .denied },
 
         // Both should allow
-        .{ .path = "/etc/passwd", .operation = "read", .gvisor = .allowed, .zviz =.allowed },
-        .{ .path = "/tmp/test", .operation = "write", .gvisor = .allowed, .zviz =.allowed },
-        .{ .path = "/dev/null", .operation = "write", .gvisor = .allowed, .zviz =.allowed },
-        .{ .path = "/dev/zero", .operation = "read", .gvisor = .allowed, .zviz =.allowed },
-        .{ .path = "/dev/urandom", .operation = "read", .gvisor = .allowed, .zviz =.allowed },
+        .{ .path = "/etc/passwd", .operation = "read", .gvisor = .allowed, .zviz = .allowed },
+        .{ .path = "/tmp/test", .operation = "write", .gvisor = .allowed, .zviz = .allowed },
+        .{ .path = "/dev/null", .operation = "write", .gvisor = .allowed, .zviz = .allowed },
+        .{ .path = "/dev/zero", .operation = "read", .gvisor = .allowed, .zviz = .allowed },
+        .{ .path = "/dev/urandom", .operation = "read", .gvisor = .allowed, .zviz = .allowed },
 
         // Proc filesystem
-        .{ .path = "/proc/self/status", .operation = "read", .gvisor = .allowed, .zviz =.allowed },
-        .{ .path = "/proc/self/maps", .operation = "read", .gvisor = .allowed, .zviz =.allowed },
-        .{ .path = "/proc/1/root", .operation = "read", .gvisor = .denied, .zviz =.denied },
+        .{ .path = "/proc/self/status", .operation = "read", .gvisor = .allowed, .zviz = .allowed },
+        .{ .path = "/proc/self/maps", .operation = "read", .gvisor = .allowed, .zviz = .allowed },
+        .{ .path = "/proc/1/root", .operation = "read", .gvisor = .denied, .zviz = .denied },
     };
 
     for (file_tests) |test_case| {
@@ -617,22 +617,22 @@ pub fn compareNetworkPolicies(allocator: std.mem.Allocator) !ComparisonSuite {
         note: ?[]const u8,
     }{
         // Raw sockets - both block
-        .{ .name = "AF_PACKET raw socket", .gvisor = .denied, .zviz =.denied, .note = null },
-        .{ .name = "AF_NETLINK socket", .gvisor = .denied, .zviz =.denied, .note = "Some operations allowed" },
+        .{ .name = "AF_PACKET raw socket", .gvisor = .denied, .zviz = .denied, .note = null },
+        .{ .name = "AF_NETLINK socket", .gvisor = .denied, .zviz = .denied, .note = "Some operations allowed" },
 
         // Standard sockets - both allow
-        .{ .name = "AF_INET TCP socket", .gvisor = .allowed, .zviz =.allowed, .note = null },
-        .{ .name = "AF_INET UDP socket", .gvisor = .allowed, .zviz =.allowed, .note = null },
-        .{ .name = "AF_INET6 TCP socket", .gvisor = .allowed, .zviz =.allowed, .note = null },
-        .{ .name = "AF_UNIX socket", .gvisor = .allowed, .zviz =.allowed, .note = null },
+        .{ .name = "AF_INET TCP socket", .gvisor = .allowed, .zviz = .allowed, .note = null },
+        .{ .name = "AF_INET UDP socket", .gvisor = .allowed, .zviz = .allowed, .note = null },
+        .{ .name = "AF_INET6 TCP socket", .gvisor = .allowed, .zviz = .allowed, .note = null },
+        .{ .name = "AF_UNIX socket", .gvisor = .allowed, .zviz = .allowed, .note = null },
 
         // Egress - configurable
-        .{ .name = "Egress to public internet", .gvisor = .allowed, .zviz =.denied, .note = "ZViz blocks by default, gVisor allows" },
-        .{ .name = "Egress to private network", .gvisor = .allowed, .zviz =.allowed, .note = "Configurable via CIDR allowlist" },
+        .{ .name = "Egress to public internet", .gvisor = .allowed, .zviz = .denied, .note = "ZViz blocks by default, gVisor allows" },
+        .{ .name = "Egress to private network", .gvisor = .allowed, .zviz = .allowed, .note = "Configurable via CIDR allowlist" },
 
         // Bind operations
-        .{ .name = "Bind to localhost", .gvisor = .allowed, .zviz =.allowed, .note = null },
-        .{ .name = "Bind to privileged port (<1024)", .gvisor = .denied, .zviz =.denied, .note = "Unless CAP_NET_BIND_SERVICE" },
+        .{ .name = "Bind to localhost", .gvisor = .allowed, .zviz = .allowed, .note = null },
+        .{ .name = "Bind to privileged port (<1024)", .gvisor = .denied, .zviz = .denied, .note = "Unless CAP_NET_BIND_SERVICE" },
     };
 
     for (network_tests) |test_case| {

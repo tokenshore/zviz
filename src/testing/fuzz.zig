@@ -349,7 +349,7 @@ test "stress cidr matching" {
 
 test "validate bpf program" {
     const policy = seccomp.SyscallPolicy{
-        .allow = &.{0, 1, 2},
+        .allow = &.{ 0, 1, 2 },
         .deny = &.{56},
         .broker = &.{257},
     };
