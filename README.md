@@ -198,6 +198,12 @@ The ordering matters: capabilities drop before seccomp loads, Landlock applies b
 
 Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Releasing
+
+1. Move the `## [Unreleased]` entries in `CHANGELOG.md` into a new `## [X.Y.Z] - YYYY-MM-DD` section, and bump the version in `build.zig.zon` and `src/main.zig`.
+2. Merge, then tag `vX.Y.Z` on `main` and push the tag (`git push origin vX.Y.Z`).
+3. CI builds the release binaries and creates the GitHub Release with that changelog section as its notes. If the section is missing, no release is created.
+
 ## Related projects
 
 zviz stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
