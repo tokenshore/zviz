@@ -153,4 +153,4 @@ Five enforcement layers: Namespaces, Capabilities, Landlock LSM, Seccomp-BPF, cg
 
 ## License
 
-ZViz is licensed under the Apache License 2.0.
+ZViz is licensed under the MIT License.

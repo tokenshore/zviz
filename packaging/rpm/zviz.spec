@@ -3,7 +3,7 @@ Version:        0.1.0
 Release:        1%{?dist}
 Summary:        High-performance container isolation runtime
 
-License:        Apache-2.0
+License:        MIT
 URL:            https://github.com/tokenshore/zviz
 Source0:        zviz
 

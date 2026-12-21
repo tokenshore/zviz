@@ -1,6 +1,6 @@
 # ZViz
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Linux-green.svg)](https://github.com/tokenshore/zviz)
 
 **Container isolation for code you can't trust but have to run.**
@@ -210,7 +210,7 @@ zviz stands on its own: nothing here requires any other project. It is maintaine
 
 ## License
 
-Apache License 2.0 - See [LICENSE](LICENSE)
+MIT - See [LICENSE](LICENSE)
 
 ---
 
@@ -222,4 +222,4 @@ Apache License 2.0 - See [LICENSE](LICENSE)
 
 **Related projects:** [numaperf](https://numaperf.skelfresearch.com) (NUMA-first Rust runtime) · [gpuemu](https://gpuemu.skelfresearch.com) (GPU kernel correctness) · [sigc](https://sigc.skelfresearch.com) (the quant's compiler)
 
-<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
+<sub>Released under the MIT License. © Skelf Research Limited.</sub>
